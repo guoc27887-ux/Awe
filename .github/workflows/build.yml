@@ -24,7 +24,7 @@ env:
 jobs:
   build:
     # 用到了 iOS 27.1 的接口，只有这个镜像编得了
-    runs-on: xcode-27
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
