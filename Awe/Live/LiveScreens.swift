@@ -28,7 +28,7 @@ struct LiveGrid: View {
             if rooms.isEmpty {
                 if let error {
                     ContentUnavailableView { Label("无法加载直播", systemImage: "wifi.exclamationmark") } description: { Text(error) } actions: {
-                        Button("重试") { Task { await load(reset: true) } }.buttonStyle(.glass)
+                        Button("重试") { Task { await load(reset: true) } }.buttonStyle(.bordered)
                     }
                 } else { ProgressView().controlSize(.large) }
             }

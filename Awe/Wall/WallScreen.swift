@@ -35,17 +35,17 @@ struct WallScreen: View {
             router.nearby.reset()
             Task { await router.nearby.reload() }
         }
-        .safeAreaBar(edge: .bottom) { if let s = router.left, let post = router.model(s).current { ResumePill(post: post, zoom: zoom).padding(.bottom, 6) } }
+        .safeAreaInset(edge: .bottom) { if let s = router.left, let post = router.model(s).current { ResumePill(post: post, zoom: zoom).padding(.bottom, 6) } }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) { StreamTabs() }.sharedBackgroundVisibility(.hidden)
+            ToolbarItem(placement: .topBarLeading) { StreamTabs() }
             // 不是系统按钮，留在顶上那一行，不进侧栏
             ToolbarItem(placement: .topBarTrailing) {
                 Image(systemName: "magnifyingglass").font(.title3.weight(.semibold)).frame(width: 44, height: 44).contentShape(.rect)
                     .onTapGesture { router.open(.search) }
                     .accessibilityAddTraits(.isButton).accessibilityLabel("搜索")
             }
-            .sharedBackgroundVisibility(.hidden)
+            
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button("消息", systemImage: "bubble") { router.open(.messages) }.badge(router.allUnread)
                 Button("我", systemImage: "person") { router.open(.me) }
@@ -86,7 +86,7 @@ private struct ResumePill: View {
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.tint(.page.opacity(0.5)), in: .capsule)
+        .aweGlass(in: .capsule)
         .matchedTransitionSource(id: "pill", in: zoom) { $0.clipShape(.rect(cornerRadius: 24)) }
         .fixedSize()
     }
@@ -132,11 +132,11 @@ struct FeedPlaceholder: View {
         case .empty: ContentUnavailableView("暂无内容", systemImage: "play.rectangle")
         case .needsLogin:
             ContentUnavailableView { Label("登录后查看关注", systemImage: "person.2") } actions: {
-                Button("登录") { router.showsLogin = true }.buttonStyle(.glass)
+                Button("登录") { router.showsLogin = true }.buttonStyle(.bordered)
             }
         case .failed(let why):
             ContentUnavailableView { Label("无法加载", systemImage: "wifi.exclamationmark") } description: { Text(why) } actions: {
-                Button("重试") { Task { await model.reload() } }.buttonStyle(.glass)
+                Button("重试") { Task { await model.reload() } }.buttonStyle(.bordered)
             }
         }
     }

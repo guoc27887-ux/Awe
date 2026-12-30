@@ -37,18 +37,17 @@ struct ChatScreen: View {
         .defaultScrollAnchor(.bottom)
         .defaultScrollAnchor(.bottom, for: .sizeChanges)
         .scrollDismissesKeyboard(.interactively)
-        .scrollEdgeEffectStyle(.soft, for: .all)
         .overlay {
             if list.isEmpty {
                 if let e = chat.error {
                     ContentUnavailableView { Label("无法加载", systemImage: "wifi.exclamationmark") } description: { Text(e) } actions: {
-                        Button(chat.needsLogin ? "登录" : "重试") { if chat.needsLogin { router.showsLogin = true } else { tries += 1 } }.buttonStyle(.glass)
+                        Button(chat.needsLogin ? "登录" : "重试") { if chat.needsLogin { router.showsLogin = true } else { tries += 1 } }.buttonStyle(.bordered)
                     }
                 }
                 else if chat.isLoading { ProgressView() }
             }
         }
-        .safeAreaBar(edge: .bottom) {
+        .safeAreaInset(edge: .bottom) {
             Composer(placeholder: "发消息", draft: draft, onPhoto: { data in
                 guard Features.sendingEnabled else { router.say(Features.sendingNote); return }
                 chat.send(image: data)

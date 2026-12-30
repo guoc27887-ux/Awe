@@ -169,11 +169,11 @@ struct PostGrid: View {
         if let e = list.error {
             if case .needsLogin = e {
                 ContentUnavailableView { Label("登录后查看", systemImage: "person.crop.circle") } actions: {
-                    Button("登录") { router.showsLogin = true }.buttonStyle(.glass)
+                    Button("登录") { router.showsLogin = true }.buttonStyle(.bordered)
                 }
             } else {
                 ContentUnavailableView { Label("无法加载", systemImage: "wifi.exclamationmark") } description: { Text(e.localizedDescription) } actions: {
-                    Button("重试") { Task { await list.retry() } }.buttonStyle(.glass)
+                    Button("重试") { Task { await list.retry() } }.buttonStyle(.bordered)
                 }
             }
         } else if list.hasLoaded, !list.isLoading {
@@ -214,7 +214,7 @@ extension View {
                     Label("刚刚看过", systemImage: "chevron.up").font(.footnote.weight(.semibold)).labelIconToTitleSpacing(4)
                         .padding(.horizontal, 14).frame(height: 40).contentShape(.capsule)
                 }
-                .buttonStyle(.plain).glassEffect(.regular.tint(.page.opacity(0.5)), in: .capsule)
+                .buttonStyle(.plain).aweGlass(in: .capsule)
                 .padding(.trailing, 16).padding(.bottom, 12)
                 .transition(.move(edge: .trailing).combined(with: .opacity))
             }

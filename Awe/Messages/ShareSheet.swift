@@ -48,8 +48,7 @@ struct ShareSheet: View {
             .padding(.horizontal, 20).padding(.top, 28).padding(.bottom, 12)
         }
         .scrollDismissesKeyboard(.interactively)
-        .scrollEdgeEffectStyle(.soft, for: .all)
-        .safeAreaBar(edge: .bottom) {
+        .safeAreaInset(edge: .bottom) {
             if !chosen.isEmpty { bar.transition(.move(edge: .bottom).combined(with: .opacity)) }
         }
         .animation(.smooth(duration: 0.3), value: isSending)
@@ -107,7 +106,7 @@ struct ShareSheet: View {
                     }
                 }
                 .lineLimit(1).padding(.horizontal, 16).frame(height: 44)
-                .glassEffect(.regular, in: .capsule)
+                .aweGlass(in: .capsule)
                 Button { steps.isEmpty ? send(chosen) : retry() } label: {
                     ZStack {
                         if isSending { ProgressView().tint(.black) }
@@ -116,7 +115,7 @@ struct ShareSheet: View {
                     }
                     .foregroundStyle(.black).frame(minWidth: 40).frame(height: 30)
                 }
-                .buttonStyle(.glassProminent).buttonBorderShape(.capsule).tint(.white)
+                .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).tint(.white)
                 .allowsHitTesting(!isSending && !isDone)
             }
         }

@@ -29,7 +29,7 @@ struct SearchScreen: View {
                 ToolbarItem(placement: .principal) { field.frame(minWidth: 200, idealWidth: 640, maxWidth: .infinity) }
             }
         }
-        .safeAreaBar(edge: .top) { if hasSideStrip { field.padding(.horizontal, 16).padding(.bottom, 6) } }
+        .safeAreaInset(edge: .top) { if hasSideStrip { field.padding(.horizontal, 16).padding(.bottom, 6) } }
         .onGeometryChange(for: Bool.self) { $0.safeAreaInsets.trailing > 40 } action: { hasSideStrip = $0 }
         .onChange(of: text) { _, t in if t != submitted { submitted = nil } }
         .task(id: text) {

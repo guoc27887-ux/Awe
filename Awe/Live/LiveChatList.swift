@@ -47,7 +47,7 @@ struct LiveChatList: View {
                     Button("\(missed) 条新消息", systemImage: "chevron.down") { held = nil; withAnimation(.smooth(duration: 0.3)) { position.scrollTo(edge: .bottom) } }
                         .font(.footnote.weight(.medium)).monospacedDigit().buttonStyle(.plain)
                         .padding(.horizontal, 14).frame(height: 34).contentShape(.capsule)
-                        .glassEffect(.regular, in: .capsule)
+                        .aweGlass(in: .capsule)
                         .transition(.opacity)
                 }
             }

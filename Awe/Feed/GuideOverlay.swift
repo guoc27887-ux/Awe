@@ -22,7 +22,7 @@ struct GuideOverlay: View {
             }
             .padding(24)
             .frame(width: 300)
-            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+            .aweGlass(in: RoundedRectangle(cornerRadius: 30, style: .continuous))
             .scaleEffect(shown ? 1 : 0.92)
             .opacity(shown ? 1 : 0)
         }

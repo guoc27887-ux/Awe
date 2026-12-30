@@ -106,7 +106,7 @@ struct GlassBar: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = max($0, 1) }
         .onTapGesture { if clean == nil { open() } }
         .highPriorityGesture(drag, isEnabled: clean?.isZoomed != true)
-        .glassEffect(hasGlass ? .regular : .identity, in: .capsule)
+        .aweGlass(in: .capsule)
         .animation(.smooth(duration: 0.28), value: post.id)
         .animation(.smooth(duration: 0.2), value: scrub == nil)
         .animation(.smooth(duration: 0.2), value: flips)

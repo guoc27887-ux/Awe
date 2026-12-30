@@ -52,7 +52,7 @@ struct CityMissing: View {
             ContentUnavailableView {
                 Label(isDenied ? "没有定位权限" : "定位失败", systemImage: "location.slash")
             } actions: {
-                Button("选择城市") { picks = true }.buttonStyle(.glass).background(Color.clear.sheet(isPresented: $picks) { CityPicker() })
+                Button("选择城市") { picks = true }.buttonStyle(.bordered).background(Color.clear.sheet(isPresented: $picks) { CityPicker() })
                 Button(isDenied ? "打开设置" : "重新定位") {
                     if isDenied { openURL(URL(string: UIApplication.openSettingsURLString)!) } else { Task { await Locator.shared.locate() } }
                 }

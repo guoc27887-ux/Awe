@@ -14,7 +14,7 @@ struct NoticesScreen: View {
             Group {
                 if client.session == .guest {
                     ContentUnavailableView { Label("未登录", systemImage: "ellipsis.message") } actions: {
-                        Button("登录") { router.showsLogin = true }.buttonStyle(.glass)
+                        Button("登录") { router.showsLogin = true }.buttonStyle(.bordered)
                     }
                 } else { rows }
             }

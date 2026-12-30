@@ -116,7 +116,7 @@ struct ToolStrip: View {
                 if let target { Circle().fill(.white).frame(width: 38, height: 38).offset(y: CGFloat(target) * cellHeight + (cellHeight - 38) / 2 + 1) }
             }
             .frame(width: Self.width, height: height)
-            .glassEffect(.regular, in: .capsule)
+            .aweGlass(in: .capsule)
     }
 
     @ViewBuilder private func cell(_ item: ToolItem, isTarget: Bool) -> some View {

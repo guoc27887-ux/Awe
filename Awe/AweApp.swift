@@ -165,7 +165,7 @@ struct RootView: View {
                     .font(.subheadline)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 18).padding(.vertical, 11)
-                    .glassEffect(.regular, in: .capsule)
+                    .aweGlass(in: .capsule)
                     .padding(.horizontal, 24).padding(.top, 8)
                     .transition(.move(edge: .top).combined(with: .opacity))
                     .allowsHitTesting(false)

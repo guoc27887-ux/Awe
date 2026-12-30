@@ -87,7 +87,7 @@ struct StreamFlash: View {
                     .contentShape(.capsule)
                 }
                 .buttonStyle(.plain)
-                .glassEffect(.regular.tint(.black.opacity(0.15)), in: .capsule)
+                .aweGlass(in: .capsule)
                 .transition(.blurReplace.combined(with: .offset(y: -8)))
             }
         }
@@ -148,7 +148,7 @@ struct ChannelBar: View {
             }
         }
         .padding(.horizontal, 16).frame(height: 40)
-        .glassEffect(.regular.tint(.black.opacity(0.07)), in: .capsule)
+        .aweGlass(in: .capsule)
         .animation(.smooth(duration: 0.3), value: expanded)
         .animation(.smooth(duration: 0.28), value: router.stream)
         .sensoryFeedback(.selection, trigger: router.stream)

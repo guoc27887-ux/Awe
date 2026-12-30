@@ -62,7 +62,7 @@ struct RadialWheel: View {
                 .frame(width: 58, height: 58)
                 .foregroundStyle(picked ? Color.black : .white)
                 .background(picked ? AnyShapeStyle(.white) : AnyShapeStyle(.clear), in: .circle)
-                .glassEffect(.regular, in: .circle)
+                .aweGlass(in: .circle)
             Text(p.title).font(.caption2.weight(.medium)).foregroundStyle(.white)
                 .shadow(color: .black.opacity(0.5), radius: 2)
         }
@@ -83,7 +83,7 @@ struct QualityPicker: View {
     var body: some View {
         ZStack {
             Color.clear.contentShape(.rect).onTapGesture(perform: dismiss)
-            GlassEffectContainer(spacing: 8) {
+            AweGlassContainer(spacing: 8) {
                 HStack(spacing: 8) {
                     ForEach(levels, id: \.self) { q in
                         let on = q == current
@@ -92,7 +92,7 @@ struct QualityPicker: View {
                                 .foregroundStyle(on ? Color.black : .white)
                                 .padding(.horizontal, 15).frame(height: 42)
                                 .background(on ? AnyShapeStyle(.white) : AnyShapeStyle(.clear), in: .capsule)
-                                .glassEffect(.regular, in: .capsule)
+                                .aweGlass(in: .capsule)
                         }
                         .buttonStyle(.plain)
                     }

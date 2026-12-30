@@ -46,7 +46,7 @@ struct CornerButtons: View {
         }
         .font(.system(size: 18, weight: .medium)).foregroundStyle(.white)
         .animation(.smooth(duration: 0.2), value: isOpen)
-        .glassEffect(.regular, in: .capsule)
+        .aweGlass(in: .capsule)
         .opacity(isShown ? 1 : 0)
         .animation(.smooth(duration: 0.2), value: isShown)
     }

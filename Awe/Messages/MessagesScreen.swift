@@ -12,7 +12,7 @@ struct MessagesScreen: View {
         Group {
             if client.session == .guest {
                 ContentUnavailableView { Label("未登录", systemImage: "bubble.left.and.bubble.right") } actions: {
-                    Button("登录") { router.showsLogin = true }.buttonStyle(.glass)
+                    Button("登录") { router.showsLogin = true }.buttonStyle(.bordered)
                 }
             } else {
                 List {
@@ -55,7 +55,7 @@ struct MessagesScreen: View {
     @ViewBuilder private var state: some View {
         if let e = Inbox.shared.error {
             ContentUnavailableView { Label("无法加载", systemImage: "wifi.exclamationmark") } description: { Text(e) } actions: {
-                Button("重试") { Task { await reload(0) } }.buttonStyle(.glass)
+                Button("重试") { Task { await reload(0) } }.buttonStyle(.bordered)
             }
         } else if Inbox.shared.hasLoaded { ContentUnavailableView("暂无私信", systemImage: "bubble") } else { ProgressView() }
     }

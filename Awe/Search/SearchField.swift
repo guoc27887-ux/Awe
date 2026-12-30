@@ -24,6 +24,6 @@ struct SearchField: View {
         .font(.callout)
         .padding(.leading, 14).padding(.trailing, 16)
         .frame(height: 44)
-        .glassEffect(.regular.interactive(), in: .capsule)
+        .aweGlass(in: .capsule)
     }
 }

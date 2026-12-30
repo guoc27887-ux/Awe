@@ -335,7 +335,7 @@ extension View {
 
     /// 系统给半屏面板的玻璃会跟着手指发亮，换成不响应触摸的同一种玻璃
     /// dim：盖在画面上时压暗一点，浅色画面上小字也看得清
-    func quietSheet(dim: Double = 0) -> some View { presentationBackground { Color.clear.ignoresSafeArea().glassEffect(dim > 0 ? .regular.tint(.black.opacity(dim)) : .regular, in: .rect).ignoresSafeArea() } }
+    func quietSheet(dim: Double = 0) -> some View { presentationBackground { Color.clear.ignoresSafeArea().aweGlass(in: .rect).ignoresSafeArea() } }
 }
 
 struct WebHost: UIViewRepresentable {

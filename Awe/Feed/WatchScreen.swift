@@ -170,7 +170,7 @@ struct WatchScreen: View {
                 }
                 // 玻璃条被面板盖住的时候，倍速提示浮在画面上
                 if let b = model.pool.boost, below > 40 || docks {
-                    SpeedLabel(speed: b, locks: locksSpeed).padding(.horizontal, 18).frame(height: 44).glassEffect(.regular, in: .capsule)
+                    SpeedLabel(speed: b, locks: locksSpeed).padding(.horizontal, 18).frame(height: 44).aweGlass(in: .capsule)
                         .padding(.top, safe.top + 12).padding(.trailing, safe.trailing)
                         .frame(maxHeight: .infinity, alignment: .top)
                         .transition(.opacity)
@@ -222,7 +222,7 @@ struct WatchScreen: View {
                       Button { router.open(.search) } label: {
                           Image(systemName: "magnifyingglass").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white)
                               .frame(width: 40, height: 40).contentShape(.circle)
-                              .glassEffect(.regular.tint(.black.opacity(0.07)), in: .circle)
+                              .aweGlass(in: .circle)
                       }
                       .buttonStyle(.plain)
                       .accessibilityLabel("搜索")
@@ -262,7 +262,7 @@ struct WatchScreen: View {
                       Image(systemName: "chevron.down")
                           .font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
                           .frame(width: 44, height: 44).contentShape(.circle)
-                          .glassEffect(.regular.tint(.black.opacity(0.12)), in: .circle)
+                          .aweGlass(in: .circle)
                   }
                   .buttonStyle(.plain).accessibilityLabel("退出全屏")
                   .opacity(!isClean && (isPaused || isLive) ? 1 : 0)
@@ -399,7 +399,7 @@ struct WatchScreen: View {
         }
         .frame(width: width, height: isOpen ? height : isClean ? 44 : 54, alignment: .topLeading)
         .clipShape(shape)
-        .glassEffect(.regular.tint(.black.opacity(isOpen ? 0.28 : 0)), in: shape)
+        .aweGlass(in: shape)
     }
 
     /// 半折时的另一半：上面一条进度和前后翻，下面是作品详情和评论。直接写在底色上，不再套卡片
@@ -432,7 +432,7 @@ struct WatchScreen: View {
         Button(name, systemImage: symbol) { model.onStep?(by) }
             .labelStyle(.iconOnly).font(.system(size: 16, weight: .semibold)).buttonStyle(.plain)
             .frame(width: 44, height: 44).contentShape(.circle)
-            .glassEffect(.regular, in: .circle)
+            .aweGlass(in: .circle)
     }
 
     /// 画面差不多和屏幕一样宽时，左右边跟画面对齐；画面窄就收在它里面
@@ -523,7 +523,7 @@ struct WatchScreen: View {
         Button { showsTools = false; Orientation.shared.turn(landscape: true) } label: {
             Image(systemName: "arrow.up.left.and.arrow.down.right").font(.system(size: 16, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: 40, height: 40).contentShape(.circle)
-                .glassEffect(.regular.tint(.black.opacity(0.07)), in: .circle)
+                .aweGlass(in: .circle)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("全屏观看")

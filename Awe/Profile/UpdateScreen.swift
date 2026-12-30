@@ -44,14 +44,13 @@ struct UpdateScreen: View {
             .frame(maxWidth: 640, alignment: .leading).frame(maxWidth: .infinity)
             .padding(.horizontal, 20).padding(.vertical, 12)
         }
-        .scrollEdgeEffectStyle(.soft, for: .all)
-        .safeAreaBar(edge: .bottom) {
+        .safeAreaInset(edge: .bottom) {
             VStack(spacing: 10) {
                 if let url = Updater.lcsign(release) {
-                    Button { openURL(url) } label: { label("用 LCSign 安装").foregroundStyle(.page) }.buttonStyle(.glassProminent)
-                    Button { openURL(release.page) } label: { label("去更新") }.buttonStyle(.glass)
+                    Button { openURL(url) } label: { label("用 LCSign 安装").foregroundStyle(.page) }.buttonStyle(.borderedProminent)
+                    Button { openURL(release.page) } label: { label("去更新") }.buttonStyle(.bordered)
                 } else {
-                    Button { openURL(release.page) } label: { label("去更新").foregroundStyle(.page) }.buttonStyle(.glassProminent)
+                    Button { openURL(release.page) } label: { label("去更新").foregroundStyle(.page) }.buttonStyle(.borderedProminent)
                 }
             }
             .buttonBorderShape(.capsule).frame(maxWidth: 420).padding(.horizontal, 20).padding(.bottom, 8)

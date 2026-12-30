@@ -44,13 +44,13 @@ struct Composer: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            GlassEffectContainer {
+            AweGlassContainer {
                 HStack(alignment: .bottom, spacing: 8) {
                     if onPhoto != nil {
                         Button("图片", systemImage: "photo") { if allows() { picking = true } }
                             .labelStyle(.iconOnly).font(.system(size: 17, weight: .medium)).buttonStyle(.plain)
                             .frame(width: 44, height: 44).contentShape(.circle)
-                            .glassEffect(.regular, in: .circle)
+                            .aweGlass(in: .circle)
                     }
                     HStack(alignment: .bottom, spacing: 0) {
                         EmoticonField(draft: draft, placeholder: placeholder) { if canSend, !isSending { send() } }
@@ -66,13 +66,13 @@ struct Composer: View {
                             .frame(width: 44, height: 44).contentShape(.rect)
                     }
                     .frame(minHeight: 44)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 22))
+                    .aweGlass(in: .rect(cornerRadius: 22))
                     if canSend {
                         Button(action: send) {
                             Group { if isSending { ProgressView() } else { Image(systemName: "arrow.up").fontWeight(.semibold).foregroundStyle(.page) } }
                                 .frame(width: 30, height: 30)
                         }
-                        .buttonStyle(.glassProminent).buttonBorderShape(.circle)
+                        .buttonStyle(.borderedProminent).buttonBorderShape(.circle)
                         .disabled(isSending)
                         .accessibilityLabel("发送")
                         .transition(.scale.combined(with: .opacity))
@@ -128,7 +128,7 @@ struct Composer: View {
         .scrollIndicators(.hidden)
         .clipShape(.rect(cornerRadius: 24))
         .background(.page.opacity(0.4), in: .rect(cornerRadius: 24))
-        .glassEffect(.regular, in: .rect(cornerRadius: 24))
+        .aweGlass(in: .rect(cornerRadius: 24))
     }
 
     private func toggleEmoticons() {
@@ -158,12 +158,12 @@ struct EmoticonGrid: View {
         .overlay { if items.isEmpty { ProgressView() } }
         .overlay(alignment: .bottomTrailing) {
             Button("删除", systemImage: "delete.left", action: delete)
-                .labelStyle(.iconOnly).buttonStyle(.glass).buttonBorderShape(.capsule).buttonRepeatBehavior(.enabled)
+                .labelStyle(.iconOnly).buttonStyle(.bordered).buttonBorderShape(.capsule)
                 .padding(10)
         }
         .clipShape(.rect(cornerRadius: 28))
         .background(.page.opacity(0.4), in: .rect(cornerRadius: 28))
-        .glassEffect(.regular, in: .rect(cornerRadius: 28))
+        .aweGlass(in: .rect(cornerRadius: 28))
         .onAppear { Emoticons.shared.loadIfNeeded() }
     }
 }

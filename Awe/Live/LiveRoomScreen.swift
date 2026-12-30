@@ -232,7 +232,7 @@ private struct LivePage: View {
                 ContentUnavailableView("直播已结束", systemImage: "play.slash")
             } else if let e = player.error {
                 ContentUnavailableView { Label("无法播放", systemImage: "play.slash") } description: { Text(e) } actions: {
-                    Button("重试") { Task { await player.open(room) } }.buttonStyle(.glass)
+                    Button("重试") { Task { await player.open(room) } }.buttonStyle(.bordered)
                 }
             } else if player.isWaiting { ProgressView().controlSize(.large) }
             if flies, !isClear { FlyingChat(chat: chat, topInset: 64, right: 0) }
@@ -258,7 +258,7 @@ private struct LivePage: View {
             Button("关闭", systemImage: "xmark") { router.back() }
                 .labelStyle(.iconOnly).font(.system(size: 15, weight: .semibold)).buttonStyle(.plain)
                 .frame(width: 44, height: 44).contentShape(.circle)
-                .glassEffect(.regular, in: .circle)
+                .aweGlass(in: .circle)
         }
         .foregroundStyle(.white)
         .holdsTaps()
@@ -292,7 +292,7 @@ private struct LivePage: View {
         }
         .padding(.leading, 4).padding(.trailing, isFollowed == true ? 16 : 6)
         .frame(height: 44)
-        .glassEffect(.regular, in: .capsule)
+        .aweGlass(in: .capsule)
     }
 
     @ViewBuilder private func audience(_ faces: Int) -> some View {
@@ -310,7 +310,7 @@ private struct LivePage: View {
             }
             .padding(.leading, viewers.isEmpty ? 14 : 8).padding(.trailing, 14)
             .frame(height: 44)
-            .glassEffect(.regular, in: .capsule)
+            .aweGlass(in: .capsule)
             .fixedSize()
             .animation(.smooth(duration: 0.3), value: chat.viewers)
             .animation(.smooth(duration: 0.3), value: count)
@@ -344,7 +344,7 @@ private struct LivePage: View {
                         .frame(maxWidth: .infinity).frame(height: 44).contentShape(.capsule)
                     }
                     .buttonStyle(.plain)
-                    .glassEffect(.regular, in: .capsule)
+                    .aweGlass(in: .capsule)
                     if !p.splitsActions { actions }
                 }
                 .transition(.blurReplace)
@@ -376,7 +376,7 @@ private struct LivePage: View {
         func body(content: Content) -> some View {
             content.labelStyle(.iconOnly).font(.system(size: 18, weight: .medium)).buttonStyle(.plain).menuStyle(.button)
                 .frame(width: 44, height: 44).contentShape(.circle)
-                .glassEffect(.regular, in: .circle)
+                .aweGlass(in: .circle)
         }
     }
 
