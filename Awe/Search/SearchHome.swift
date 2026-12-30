@@ -154,7 +154,7 @@ private struct GuessWords: View {
                     Spacer()
                     Button { Task { await next() } } label: {
                         Label { Text("换一换") } icon: { Image(systemName: "arrow.clockwise").symbolEffect(.rotate, value: start) }
-                            .labelIconToTitleSpacing(4)
+                            
                             .font(.subheadline).foregroundStyle(.secondary)
                             .frame(minWidth: 44, minHeight: 40).contentShape(.rect)
                     }

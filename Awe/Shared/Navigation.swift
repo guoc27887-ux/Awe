@@ -211,7 +211,7 @@ extension View {
         overlay(alignment: .bottomTrailing) {
             if let id = resume.watched {
                 Button { resume.scroll(id) } label: {
-                    Label("刚刚看过", systemImage: "chevron.up").font(.footnote.weight(.semibold)).labelIconToTitleSpacing(4)
+                    Label("刚刚看过", systemImage: "chevron.up").font(.footnote.weight(.semibold))
                         .padding(.horizontal, 14).frame(height: 40).contentShape(.capsule)
                 }
                 .buttonStyle(.plain).aweGlass(in: .capsule)

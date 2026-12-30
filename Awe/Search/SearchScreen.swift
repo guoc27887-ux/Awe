@@ -62,7 +62,7 @@ struct SearchScreen: View {
                 Spacer()
                 if scope == .posts, let posts, posts.items.contains(where: Listener.fits) {
                     Button { router.listen(posts.feed(from: 0, name: submitted ?? "")) } label: {
-                        Label("听", systemImage: "headphones").font(.subheadline.weight(.medium)).labelIconToTitleSpacing(5).frame(height: 40).contentShape(.rect)
+                        Label("听", systemImage: "headphones").font(.subheadline.weight(.medium)).frame(height: 40).contentShape(.rect)
                     }
                     .buttonStyle(.plain).accessibilityLabel("听这些结果").transition(.opacity)
                 }
