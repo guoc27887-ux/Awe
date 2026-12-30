@@ -24,7 +24,7 @@ env:
 jobs:
   build:
     # 用到了 iOS 27.1 的接口，只有这个镜像编得了
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -35,7 +35,7 @@ jobs:
           version=$(sed -n 's/.*MARKETING_VERSION: "\(.*\)"/\1/p' project.yml)
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::project.yml 里是 $version，标签是 $GITHUB_REF_NAME"; exit 1; }
 
-      - run: sudo xcode-select -s "/Applications/Xcode_$XCODE.app"
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
 
       - uses: actions/cache@v6
         id: xcodegen
