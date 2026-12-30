@@ -23,8 +23,11 @@ env:
 
 jobs:
   build:
-    # 用到了 iOS 27.1 的接口，只有这个镜像编得了
-    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -60,7 +63,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Awe
+          name: Awe-${{ matrix.os }}
           path: build/Awe.ipa
           if-no-files-found: error
 
@@ -74,7 +77,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: Awe
+          name: Awe-${{ matrix.os }}
       - name: 发布，日志取 CHANGELOG 里这一版的那段
         env:
           GH_TOKEN: ${{ github.token }}
